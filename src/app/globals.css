@@ -1,0 +1,228 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+/* ==========================================================================
+   INSTITUT BELLE-HÉLÈNE — « L'orchidée réinventée »
+   Direction artistique : Botanical Swiss Beauty
+   Blanc pétale 65 % · Brume lilas 15 % · Orchidée 10 % · Prune 5 % · photo 5 %
+   ========================================================================== */
+
+@theme {
+  /* --- Nuancier signature --- */
+  --color-orchidee: #8c3a91; /* couleur signature */
+  --color-prune: #4d214f; /* titres / footer / premium */
+  --color-mauve: #b57fb2; /* secondaire */
+  --color-lilas: #d9bed8; /* cartes / surfaces */
+  --color-brume: #f1e7f0; /* backgrounds secondaires */
+  --color-petale: #fcfafb; /* fond principal */
+  --color-aubergine: #382a32; /* texte */
+  --color-rose: #e8c6d0; /* micro-accent */
+
+  /* --- Typographies --- */
+  --font-display: var(--font-cormorant), "Cormorant Garamond", Georgia, serif;
+  --font-sans: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
+  --font-signature: var(--font-signature), "Cormorant Garamond", cursive;
+
+  /* --- Rythme --- */
+  --radius: 0.25rem;
+
+  /* --- Animations maison (dans l'esprit des effets 21st.dev) --- */
+  --animate-marquee: marquee 42s linear infinite;
+  --animate-marquee-slow: marquee 70s linear infinite;
+  --animate-float: float 14s ease-in-out infinite;
+  --animate-float-slow: float 22s ease-in-out infinite;
+  --animate-bloom: bloom 1.4s cubic-bezier(0.16, 1, 0.3, 1) both;
+  --animate-shimmer: shimmer 6s linear infinite;
+
+  @keyframes marquee {
+    from {
+      transform: translateX(0);
+    }
+    to {
+      transform: translateX(-50%);
+    }
+  }
+  @keyframes float {
+    0%,
+    100% {
+      transform: translate3d(0, 0, 0) rotate(0deg);
+    }
+    50% {
+      transform: translate3d(0, -22px, 0) rotate(1.4deg);
+    }
+  }
+  @keyframes bloom {
+    from {
+      opacity: 0;
+      transform: scale(0.94) translateY(24px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+  @keyframes shimmer {
+    from {
+      background-position: 0% 50%;
+    }
+    to {
+      background-position: 200% 50%;
+    }
+  }
+}
+
+/* --- Les tokens shadcn deviennent des utilitaires Tailwind --- */
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+}
+
+/* --- Mapping des tokens shadcn sur le nuancier Belle-Hélène --- */
+:root {
+  --background: var(--color-petale);
+  --foreground: var(--color-aubergine);
+  --card: #ffffff;
+  --card-foreground: var(--color-aubergine);
+  --popover: #ffffff;
+  --popover-foreground: var(--color-aubergine);
+  --primary: var(--color-orchidee);
+  --primary-foreground: var(--color-petale);
+  --secondary: var(--color-brume);
+  --secondary-foreground: var(--color-prune);
+  --muted: var(--color-brume);
+  --muted-foreground: #6d5a68;
+  --accent: var(--color-lilas);
+  --accent-foreground: var(--color-prune);
+  --destructive: #a13a4a;
+  --border: #e7dbe6;
+  --input: #e7dbe6;
+  --ring: var(--color-mauve);
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5.5rem;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    background-color: var(--color-petale);
+    color: var(--color-aubergine);
+    font-family: var(--font-sans);
+    font-feature-settings: "ss01", "cv11";
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    background: var(--color-orchidee);
+    color: var(--color-petale);
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    font-weight: 300;
+    letter-spacing: -0.02em;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+@utility eyebrow {
+  font-family: var(--font-sans);
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+}
+
+/* Dégradé signature — toujours très léger */
+@utility gradient-signature {
+  background-image: linear-gradient(
+    120deg,
+    var(--color-prune) 0%,
+    var(--color-orchidee) 52%,
+    var(--color-mauve) 100%
+  );
+}
+
+@utility gradient-voile {
+  background-image: linear-gradient(
+    180deg,
+    var(--color-petale) 0%,
+    var(--color-brume) 55%,
+    #e8d9e7 100%
+  );
+}
+
+@utility text-gradient-orchidee {
+  background-image: linear-gradient(
+    100deg,
+    var(--color-prune),
+    var(--color-orchidee) 55%,
+    var(--color-mauve)
+  );
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+/* Filet fin — détail « suisse » récurrent de la DA */
+@utility filet {
+  height: 1px;
+  width: 100%;
+  background-image: linear-gradient(
+    90deg,
+    transparent,
+    var(--color-lilas) 18%,
+    var(--color-mauve) 50%,
+    var(--color-lilas) 82%,
+    transparent
+  );
+}
+
+@utility marquee-mask {
+  mask-image: linear-gradient(
+    90deg,
+    transparent,
+    #000 8%,
+    #000 92%,
+    transparent
+  );
+}
